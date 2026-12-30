@@ -63,3 +63,6 @@ opencode.jsonc
 *.swp
 *.log
 target/
+
+.cargo
+.cache 

@@ -330,6 +330,7 @@ fn parse_bench(args: &[String]) -> Parsed {
                 command: BenchCommand::Ablation(AblationArgs {
                     input: flags.get("input").map(PathBuf::from),
                     run_pending: flags.contains_key("run-pending"),
+                    fail_on_unaccounted: flags.contains_key("fail-on-unaccounted"),
                 }),
             }))
         }

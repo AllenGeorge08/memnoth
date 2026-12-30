@@ -1,0 +1,357 @@
+{
+  "cells": [
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "Off",
+        "repo_map": "Off",
+        "compute": "Off",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: none enabled (control))"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "Off",
+        "repo_map": "Off",
+        "compute": "Off",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: cache)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "Off",
+        "repo_map": "Off",
+        "compute": "On",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: compute)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "Off",
+        "repo_map": "Off",
+        "compute": "On",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: compute, cache)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "Off",
+        "repo_map": "On",
+        "compute": "Off",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: repo_map)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "Off",
+        "repo_map": "On",
+        "compute": "Off",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: repo_map, cache)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "Off",
+        "repo_map": "On",
+        "compute": "On",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: repo_map, compute)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "Off",
+        "repo_map": "On",
+        "compute": "On",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: repo_map, compute, cache)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "On",
+        "repo_map": "Off",
+        "compute": "Off",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: subagents)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "On",
+        "repo_map": "Off",
+        "compute": "Off",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: subagents, cache)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "On",
+        "repo_map": "Off",
+        "compute": "On",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: subagents, compute)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "On",
+        "repo_map": "Off",
+        "compute": "On",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: subagents, compute, cache)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "On",
+        "repo_map": "On",
+        "compute": "Off",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: subagents, repo_map)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "On",
+        "repo_map": "On",
+        "compute": "Off",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: subagents, repo_map, cache)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "On",
+        "repo_map": "On",
+        "compute": "On",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: subagents, repo_map, compute)"
+    },
+    {
+      "cell": {
+        "memory": "Off",
+        "subagents": "On",
+        "repo_map": "On",
+        "compute": "On",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: subagents, repo_map, compute, cache)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "Off",
+        "repo_map": "Off",
+        "compute": "Off",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "Off",
+        "repo_map": "Off",
+        "compute": "Off",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, cache)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "Off",
+        "repo_map": "Off",
+        "compute": "On",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, compute)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "Off",
+        "repo_map": "Off",
+        "compute": "On",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, compute, cache)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "Off",
+        "repo_map": "On",
+        "compute": "Off",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, repo_map)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "Off",
+        "repo_map": "On",
+        "compute": "Off",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, repo_map, cache)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "Off",
+        "repo_map": "On",
+        "compute": "On",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, repo_map, compute)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "Off",
+        "repo_map": "On",
+        "compute": "On",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, repo_map, compute, cache)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "On",
+        "repo_map": "Off",
+        "compute": "Off",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, subagents)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "On",
+        "repo_map": "Off",
+        "compute": "Off",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, subagents, cache)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "On",
+        "repo_map": "Off",
+        "compute": "On",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, subagents, compute)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "On",
+        "repo_map": "Off",
+        "compute": "On",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, subagents, compute, cache)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "On",
+        "repo_map": "On",
+        "compute": "Off",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, subagents, repo_map)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "On",
+        "repo_map": "On",
+        "compute": "Off",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, subagents, repo_map, cache)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "On",
+        "repo_map": "On",
+        "compute": "On",
+        "cache": "Off"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, subagents, repo_map, compute)"
+    },
+    {
+      "cell": {
+        "memory": "On",
+        "subagents": "On",
+        "repo_map": "On",
+        "compute": "On",
+        "cache": "On"
+      },
+      "state": "OutOfScope",
+      "reason": "bench runner does not expose per-axis ablation toggles, so this cell cannot be measured yet (axes on: memory, subagents, repo_map, compute, cache)"
+    }
+  ],
+  "scoreboard": []
+}

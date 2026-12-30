@@ -179,6 +179,18 @@ jobs:
           MEMNOTH_BIN: ./target/debug/memnoth
         run: ./target/debug/memnoth bench run --suite kg --n 3 --fail-below 0.0 --json -o ci/data/kg-result.json
 
+      - name: Report ablation matrix
+        run: ./target/debug/memnoth bench ablation --input ci/data/ablation-scoreboard.json --fail-on-unaccounted --json
+
+      - name: Upload ablation matrix
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ablation-matrix
+          path: ci/data/ablation-scoreboard.json
+          if-no-files-found: error
+          retention-days: 7
+
   # The evaluation measures a real model behind a real key. Without a key
   # every task scores zero and the job would be red for a reason that has
   # nothing to do with the change under test, so the run is gated on the key's

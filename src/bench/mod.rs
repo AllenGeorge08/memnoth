@@ -15,7 +15,7 @@ use std::process::{Command, Stdio};
 
 use anyhow::{Context, Result};
 use clap::ValueEnum;
-use memnoth_harness_api::benchmarks::Axis;
+use memnoth_harness_api::benchmarks::{Axis, TOTAL_CELLS};
 use memnoth_harness_api::{
     AblationCell, AblationMatrix, BenchSuite, ScoreboardEntry, VerifierOutcome,
 };
@@ -227,6 +227,9 @@ pub struct AblationArgs {
     /// Run all pending cells and commit results.
     #[arg(long)]
     pub run_pending: bool,
+    /// Exit non-zero when any cell is still Pending or Failed.
+    #[arg(long)]
+    pub fail_on_unaccounted: bool,
 }
 
 /// Suite selection (bench's own clap-friendly enum).
@@ -736,17 +739,72 @@ fn show_ablation(args: &AblationArgs) -> Result<Outcome> {
         AblationMatrix::default()
     };
 
-    let data = serde_json::to_value(&matrix).context("serialize ablation matrix")?;
-    Ok(Outcome::new(
-        "bench.ablation",
-        format!(
-            "ablation matrix: {} of {} cells measured ({} pending)",
-            matrix.measured_count(),
-            AblationMatrix::all_cells().len(),
-            matrix.pending().len()
-        ),
-        data,
-    ))
+    let pending = matrix.pending();
+    let failed = matrix.failed();
+    let out_of_scope = matrix.out_of_scope();
+    let out_of_scope_reasons: Vec<Value> = out_of_scope
+        .iter()
+        .map(|cell| {
+            json!({
+                "cell": cell,
+                "reason": matrix.reason_for(cell).unwrap_or("no reason recorded"),
+            })
+        })
+        .collect();
+
+    let mut data = serde_json::to_value(&matrix).context("serialize ablation matrix")?;
+    if let Some(obj) = data.as_object_mut() {
+        obj.insert(
+            "summary".to_string(),
+            json!({
+                "total": TOTAL_CELLS,
+                "done": matrix.done_count(),
+                "out_of_scope": out_of_scope.len(),
+                "pending": pending.len(),
+                "failed": failed.len(),
+                "accounted": matrix.accounted_count(),
+                "pending_cells": pending,
+                "failed_cells": failed,
+                "out_of_scope_cells": out_of_scope_reasons,
+            }),
+        );
+    }
+
+    let mut lines = vec![format!(
+        "ablation matrix: {} of {} cells accounted ({} done, {} out of scope, {} pending, {} failed)",
+        matrix.accounted_count(),
+        TOTAL_CELLS,
+        matrix.done_count(),
+        out_of_scope.len(),
+        pending.len(),
+        failed.len()
+    )];
+    for cell in &pending {
+        lines.push(format!("  pending: {}", cell_label(cell)));
+    }
+    for cell in &failed {
+        lines.push(format!("  failed: {}", cell_label(cell)));
+    }
+    let text = lines.join("\n");
+
+    if args.fail_on_unaccounted && (!pending.is_empty() || !failed.is_empty()) {
+        anyhow::bail!(
+            "ablation matrix has {} unaccounted cell(s): {} pending, {} failed",
+            pending.len() + failed.len(),
+            pending.len(),
+            failed.len()
+        );
+    }
+
+    Ok(Outcome::new("bench.ablation", text, data))
+}
+
+/// Human-readable one-line label for a cell.
+fn cell_label(cell: &AblationCell) -> String {
+    format!(
+        "memory={:?}, subagents={:?}, repo_map={:?}, compute={:?}, cache={:?}",
+        cell.memory, cell.subagents, cell.repo_map, cell.compute, cell.cache
+    )
 }
 
 /// Build an ablation matrix from a bench result: the full-pipeline cell is
